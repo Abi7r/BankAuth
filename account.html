@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <style>
+    .mainBg {
+      background-image: url("/atm.jpg");
+
+      background-size: cover;
+      background-position: center top 40%;
+    }
+    .bttn {
+      padding: 1;
+      background-color: rgb(201, 9, 215);
+      margin-top: 10px;
+      transition: all 0.5s ease;
+    }
+    .bttn:hover {
+      background-color: rgb(96, 60, 130);
+      transform: translateY(-4px);
+    }
+    .bttn:active {
+      transform: translateY(0);
+    }
+    .label {
+      color: azure;
+    }
+    .headform {
+      color: rgb(255, 255, 255);
+    }
+    nav {
+      background: transparent;
+      color: rgb(201, 9, 215);
+      backdrop-filter: blur(5px);
+    }
+  </style>
+  <body class="mainBg">
+    <nav>
+      <div class="d-flex flex-row justify-content-between p-1 bg-transparent">
+        <h1 class="ms-3">Welcome</h1>
+        <button class="btn btn-warning me-3" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+    <div class="mainBg vh-100 d-flex justify-content-center align-items-center">
+      <div class="container border border-1 rounded-4 p-3" style="width: 400px">
+        <h1 class="text-center headform" id="heading">Account</h1>
+        <div class="d-flex">
+          <label class="text-start fs-5 label mb-0 me-1">balance</label>
+
+          <input
+            type="number"
+            class="form-control w-75 me-4"
+            name=""
+            id="balance"
+            readonly
+          />
+        </div>
+        <div id="prompt"></div>
+        <div class="d-flex justify-content-end gap-2 mb-3 me-4">
+          <button class="bttn btn" onclick="callDeposit()">Add amount</button>
+          <button class="bttn btn" onclick="callWithdraw()">
+            withdraw amount
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="account.js"></script>
+</html>
